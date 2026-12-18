@@ -1,11 +1,10 @@
 import java.util.Scanner;
-import LectorConsola;
 
 public class AppCopy {
     public static void main(String[] args) throws Exception {
         //interfaz inicio*****************************************************
     
-        LectorConsola teclado = new LectorConsola();
+        Scanner teclado = new Scanner(System.in);
 
       
         int opcion;
