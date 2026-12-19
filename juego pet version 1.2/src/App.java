@@ -110,7 +110,7 @@ public class App {
                 break;
             //SALIR
             case 6:
-
+                salir();
                 break;
             default:
                 System.out.println("Opción no válida.");
@@ -118,6 +118,11 @@ public class App {
         }
 
     }   
+
+    private static void salir() {
+        System.out.println("saliendo del programa...");
+        
+    }
 
     private static void estadisticas() {
         // TODO Auto-generated method stub
@@ -202,7 +207,7 @@ public class App {
     }
 
     private static void crearMascota() {
-        
+
         String nombre;
         Boolean aceptado = false;
         do {
