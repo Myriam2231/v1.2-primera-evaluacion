@@ -1,5 +1,7 @@
 import objetos.Mascota;
+import objetos.Oso;
 import objetos.Perro;
+import objetos.Tortuga;
 import util.LectorConsola;
 
 public class App {
@@ -71,7 +73,7 @@ public class App {
                 break;
             //COMO JUGAR
             case 2:
-
+                comoJugar();
                 break;
             //SALIR
             case 3:
@@ -92,19 +94,23 @@ public class App {
                 break;
             //ALIMENTAR
             case 2:
+                alimentar();
                 break;
             //ENSENAR
             case 3:
+                enseñar();
                 break;
             //DESCANSAR
             case 4:
-                
+                descansar();
                 break;
             //ESTADISTICAS
             case 5:
+                estadisticas();
                 break;
             //SALIR
             case 6:
+
                 break;
             default:
                 System.out.println("Opción no válida.");
@@ -113,7 +119,59 @@ public class App {
 
     }   
 
+    private static void estadisticas() {
+        // TODO Auto-generated method stub
+       
+     
+    }
+
+    private static void descansar() {
+        
+        System.out.println(miMascota.getNombre() + " se está echando una siesta para recuperar energía.");
+        miMascota.setEnergia(miMascota.getEnergia() + 20);
+    }
+
+    private static void enseñar() {
+        double num1;
+        double num2;
+        double resultado;
+        int operacion;
+    System.out.println("por alguna extraña razon " + miMascota.getNombre() + " ahora sabe sumar y restar : ");
+     miMascota.setInteligencia(miMascota.getInteligencia() + 20);
+     miMascota.setEnergia(miMascota.getEnergia() - 9);
+    System.out.println("1) Sumar  2) Restar");
+     operacion = LectorConsola.leerEntero();
+    System.out.println("Introduce el primer número:");
+     num1 = LectorConsola.leerDouble();
+    System.out.println("Introduce el segundo número:");
+     num2 = LectorConsola.leerDouble();
+    switch (operacion) {
+                                                          
+     case 1:
+     resultado = num1 + num2;
+      System.out.println("El resultado de la suma es: " + resultado);
+      break;
+
+    case 2:
+     resultado = num1 - num2;
+     System.out.println("El resultado de la resta es: " + resultado);
+     break;
+
+     default:
+     System.out.println("Opcion no valida");
+   } 
+       
+    }
+
+    private static void alimentar() {
+       
+        System.out.println(miMascota.getNombre() + " ha comido mucho ");
+        miMascota.setHambre(miMascota.getHambre() - 10);
+        miMascota.setEnergia(miMascota.getEnergia() - 10);
+    }
+
     private static void jugar() {
+
         System.out.println(miMascota.getArte(1));
         System.out.println(miMascota.getNombre() + " Se lo esta pasando muy bien c: ");
         miMascota.setFelicidad(miMascota.getFelicidad() + 10);
@@ -133,8 +191,18 @@ public class App {
 
     }
 
+    private static void comoJugar(){
+
+      System.out.println("Bienvenido a randompet, "+
+        "En este juego tendras que cuidar a una mascota "+
+        "Para que esté lo mas feliz posible"+
+        "Para ello tendrás una serie de opciones que "+
+        "Dependiendo de cual eligas este sumará o restará puntos "+
+        "Diviertete c:");
+    }
 
     private static void crearMascota() {
+        
         String nombre;
         Boolean aceptado = false;
         do {
@@ -163,9 +231,11 @@ public class App {
                 break;
             case 2:
                 // Crear oso
+                miMascota = new Oso(nombre);
                 break;
             case 3:
                 // Crear tortuga
+                miMascota = new Tortuga(nombre);
                 break;
         }
     }
