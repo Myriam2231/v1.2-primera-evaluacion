@@ -65,5 +65,11 @@ public class Mascota {
         this.artes[i] = arte;
     }
 
+    public void corregirEstadisticas() {
+        this.felicidad = Math.max(0, Math.min(40, this.felicidad));
+        this.hambre = Math.max(0, Math.min(40, this.hambre));
+        this.inteligencia = Math.max(0, Math.min(40, this.inteligencia));
+        this.energia = Math.max(0, Math.min(50, this.energia));
+    }
     
 }

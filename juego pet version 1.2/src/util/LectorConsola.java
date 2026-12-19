@@ -1,3 +1,5 @@
+
+
 import java.util.Scanner;
 
 public class LectorConsola {
@@ -8,31 +10,34 @@ public class LectorConsola {
     }
 
     public static int leerEntero() {
-        int ok = 0;
+        boolean ok = false;
+        int resultado = 0;
         do {
             try {
-                Integer.parseInt(scanner.nextLine());
-                ok = 1;
+                resultado = Integer.parseInt(scanner.nextLine());
+                ok = true;
             } catch (NumberFormatException e) {
                 System.out.println("Por favor, ingrese un número entero válido.");
             }
-        } while (ok == 0);
+        } while (!ok);
+        return resultado;
     }
 
     public static double leerDouble() {
-        int ok = 0;
+        boolean ok = false;
+        double resultado = 0;
         do {
             try {
-                Double.parseDouble(scanner.nextLine());
-                ok = 1;
+                resultado = Double.parseDouble(scanner.nextLine());
+                ok = true;
             } catch (NumberFormatException e) {
                 System.out.println("Por favor, ingrese un número entero válido.");
             }
-        } while (ok == 0);
+        } while (!ok);
+        return resultado;
     }
 
-    public static void cerrar() {
+    public static void cerrarScanner() {
         scanner.close();
     }
-    
 }
